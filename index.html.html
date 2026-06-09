@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espera — uma última coisa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #F7F3EE;
+  --sand:    #EDE3D2;
+  --ink:     #1E1810;
+  --muted:   #7A6A57;
+  --gold:    #A67C2E;
+  --gold-lt: #C99A45;
+  --green:   #2E6B4F;
+  --red:     #B03020;
+  --white:   #FFFFFF;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  background: var(--ink);
+  color: rgba(255,255,255,0.9);
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.topbar span {
+  color: #F0C96A;
+}
+
+/* ── INTERRUPT BAND ── */
+.interrupt {
+  background: #FFF8EE;
+  border-bottom: 1px solid var(--sand);
+  padding: 20px 24px;
+  text-align: center;
+}
+.interrupt p {
+  font-size: 0.88rem;
+  color: #5A4A38;
+  line-height: 1.7;
+}
+.interrupt strong { color: var(--ink); }
+
+/* ── HERO ── */
+.hero {
+  padding: 36px 24px 0;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.eyebrow::before, .eyebrow::after {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: var(--red);
+  opacity: 0.4;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.75rem, 6vw, 2.3rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-sub {
+  font-size: 0.9rem;
+  color: var(--muted);
+  max-width: 360px;
+  margin: 0 auto 28px;
+  line-height: 1.7;
+}
+.hero-sub strong { color: var(--ink); }
+
+/* ── PRODUCT IMAGE ── */
+.product-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 32px;
+}
+.product-img {
+  width: 72%;
+  max-width: 270px;
+  border-radius: 10px;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 14px 32px rgba(0,0,0,0.13));
+}
+.product-badge {
+  position: absolute;
+  top: -10px;
+  right: 10%;
+  background: var(--red);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 100px;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(176,48,32,0.3);
+}
+
+/* ── PROMISE STRIP ── */
+.promise {
+  background: var(--ink);
+  color: rgba(255,255,255,0.88);
+  padding: 20px 24px;
+  margin: 0 0 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.promise::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C99A45, #F0C96A, #C99A45, transparent);
+}
+.promise-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-style: italic;
+  color: #F0C96A;
+  margin-bottom: 12px;
+}
+.promise-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  text-align: left;
+  max-width: 380px;
+  margin: 0 auto;
+}
+.pg-item {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.7);
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  line-height: 1.4;
+}
+.pg-ck {
+  color: #6FCF97;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 0.85rem;
+}
+
+/* ── NOT / JUST ── */
+.not-just {
+  margin: 0 20px 28px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--sand);
+}
+.nj-half {
+  padding: 18px 20px;
+}
+.nj-half:first-child {
+  border-bottom: 1px solid var(--sand);
+  background: #FFF5F5;
+}
+.nj-half:last-child {
+  background: #F0FAF5;
+}
+.nj-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.nj-half:first-child .nj-label { color: var(--red); }
+.nj-half:last-child .nj-label { color: var(--green); }
+.nj-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.nj-list li {
+  font-size: 0.84rem;
+  color: var(--ink);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.45;
+}
+.nj-x { color: var(--red); font-weight: 700; flex-shrink: 0; }
+.nj-ok { color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+/* ── URGENCY ── */
+.urgency-band {
+  background: #FFF4DC;
+  border-top: 1px solid #E8C860;
+  border-bottom: 1px solid #E8C860;
+  padding: 12px 20px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #7A5000;
+  margin-bottom: 28px;
+  letter-spacing: 0.02em;
+}
+.urgency-band strong { color: var(--red); }
+
+/* ── PRICE BLOCK ── */
+.price-wrap {
+  margin: 0 16px 10px;
+}
+.price-block {
+  background: var(--ink);
+  border-radius: 16px;
+  padding: 28px 24px 24px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+.price-block::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C99A45, #F0C96A, #C99A45, transparent);
+}
+.price-block::after {
+  content: '';
+  position: absolute;
+  bottom: -50px; right: -50px;
+  width: 130px; height: 130px;
+  border-radius: 50%;
+  background: rgba(166,120,42,0.06);
+  pointer-events: none;
+}
+
+.price-eyebrow {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.price-eyebrow::before, .price-eyebrow::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(201,154,69,0.22);
+}
+
+.price-was-row {
+  margin-bottom: 4px;
+}
+.price-was {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.3);
+  text-decoration: line-through;
+}
+.off-badge {
+  background: var(--red);
+  color: #fff;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 100px;
+  margin-left: 7px;
+  vertical-align: middle;
+}
+
+.price-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  margin-bottom: 4px;
+  line-height: 1;
+}
+.p-cur {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.6);
+  margin-top: 10px;
+}
+.p-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+.p-cts {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.65);
+  margin-top: 10px;
+}
+
+.price-note {
+  font-size: 0.72rem;
+  color: rgba(255,255,255,0.35);
+  font-style: italic;
+  margin-bottom: 18px;
+}
+
+.price-div {
+  height: 1px;
+  background: rgba(201,154,69,0.16);
+  margin: 0 0 16px;
+}
+
+.price-perks {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.pperk {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.45);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 500;
+}
+.pdot {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--gold-lt);
+  flex-shrink: 0;
+}
+
+/* Hotmart area */
+.hotmart-area {
+  padding: 14px 0 2px;
+  min-height: 10px;
+}
+
+/* ── GUARANTEE ── */
+.guarantee {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--sand);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 16px 16px 28px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.g-icon { font-size: 1.6rem; flex-shrink: 0; }
+.guarantee strong {
+  color: var(--ink);
+  display: block;
+  font-size: 0.84rem;
+  margin-bottom: 2px;
+}
+
+footer {
+  text-align: center;
+  padding: 18px 16px;
+  font-size: 0.7rem;
+  color: var(--muted);
+  border-top: 1px solid var(--sand);
+}
+footer a { color: inherit; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">✅ Seu acesso principal já foi liberado</div>
+
+<!-- INTERRUPT -->
+<div class="interrupt">
+  <p>Tudo bem — você não precisa levar tudo de uma vez.<br>
+  Mas antes de fechar, <strong>veja o que você está deixando passar.</strong></p>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+
+  <p class="eyebrow">Oferta de saída · só agora</p>
+
+  <h1>O problema não é<br>a receita.<br><em>É não saber por<br>onde começar.</em></h1>
+
+  <p class="hero-sub">
+    Esse plano mostra exatamente o que fazer
+    nos próximos <strong>7 dias</strong> pra sair da teoria
+    e conseguir sua primeira venda.
+  </p>
+
+  <!-- PRODUCT IMAGE -->
+  <div class="product-wrap">
+    <img
+      src="https://i.postimg.cc/kgxd5TYR/mockup-definitivo.png"
+      alt="Plano 7 Dias"
+      class="product-img"
+      loading="eager"
+    >
+    <span class="product-badge">Acesso imediato</span>
+  </div>
+
+</section>
+
+<!-- PROMISE STRIP -->
+<div class="promise">
+  <div class="promise-title">O que você recebe hoje</div>
+  <div class="promise-grid">
+    <div class="pg-item"><span class="pg-ck">✔</span> O que fazer primeiro</div>
+    <div class="pg-item"><span class="pg-ck">✔</span> Como divulgar no WhatsApp</div>
+    <div class="pg-item"><span class="pg-ck">✔</span> Como conseguir a 1ª venda</div>
+    <div class="pg-item"><span class="pg-ck">✔</span> Plano simples pra iniciantes</div>
+  </div>
+</div>
+
+<!-- NOT / JUST -->
+<div class="not-just">
+  <div class="nj-half">
+    <div class="nj-label">Você não precisa</div>
+    <ul class="nj-list">
+      <li><span class="nj-x">✕</span> Esperar estar pronta</li>
+      <li><span class="nj-x">✕</span> Entender tudo sobre saboneria</li>
+      <li><span class="nj-x">✕</span> Fazer sabonetes perfeitos</li>
+    </ul>
+  </div>
+  <div class="nj-half">
+    <div class="nj-label">Você só precisa</div>
+    <ul class="nj-list">
+      <li><span class="nj-ok">→</span> <strong>Começar.</strong> O plano faz o resto.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- URGENCY -->
+<div class="urgency-band">
+  ⏳ <strong>Essa oferta desaparece quando você fechar essa página.</strong> Não volta.
+</div>
+
+<!-- PRICE -->
+<div class="price-wrap">
+  <div class="price-block">
+    <div class="price-eyebrow">oferta exclusiva de saída</div>
+    <div class="price-was-row">
+      <span class="price-was">De R$ 47,00</span>
+      <span class="off-badge">58% OFF</span>
+    </div>
+    <div class="price-main">
+      <span class="p-cur">R$</span>
+      <span class="p-val">19</span>
+      <span class="p-cts">,90</span>
+    </div>
+    <p class="price-note">pagamento único · acesso imediato</p>
+    <div class="price-div"></div>
+    <div class="price-perks">
+      <span class="pperk"><span class="pdot"></span>Acesso imediato</span>
+      <span class="pperk"><span class="pdot"></span>Sem risco</span>
+      <span class="pperk"><span class="pdot"></span>Garantia 15 dias</span>
+    </div>
+    <!-- HOTMART - Sales Funnel Widget -->
+    <div id="hotmart-sales-funnel"></div>
+    <script src="https://checkout.hotmart.com/lib/hotmart-checkout-elements.js"></script>
+    <script>
+      checkoutElements.init('salesFunnel').mount('#hotmart-sales-funnel')
+    </script>
+    <!-- HOTMART - Sales Funnel Widget -->
+  </div>
+</div>
+
+<!-- GUARANTEE -->
+<div class="guarantee">
+  <div class="g-icon">🛡️</div>
+  <div>
+    <strong>Garantia de 15 dias — sem pergunta, sem burocracia</strong>
+    Não sentiu que valeu? A gente devolve tudo. Você não corre nenhum risco.
+  </div>
+</div>
+
+<footer>
+  © 2025 Plano 7 Dias. Todos os direitos reservados.<br>
+  <a href="#">Política de Privacidade</a> · <a href="#">Termos de Uso</a>
+</footer>
+
+</body>
+</html>
